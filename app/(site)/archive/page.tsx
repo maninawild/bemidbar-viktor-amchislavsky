@@ -123,7 +123,11 @@ export default function ArchivePage({ searchParams }: ArchivePageProps) {
               </div>
               <div className="archive-card-bottom">
                 <span>{item.source}</span>
-                {item.externalUrl && (
+                {item.internalUrl ? (
+                  <Link href={item.internalUrl}>
+                    Подробнее
+                  </Link>
+                ) : item.externalUrl && (
                   <a href={item.externalUrl} target="_blank" rel="noreferrer">
                     Открыть источник
                   </a>

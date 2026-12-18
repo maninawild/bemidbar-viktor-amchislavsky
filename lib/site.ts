@@ -492,6 +492,7 @@ export type ArchiveItem = {
   excerpt: string;
   image?: string;
   videoUrl?: string;
+  internalUrl?: string;
   externalUrl?: string;
   tags: string[];
 };
@@ -506,6 +507,17 @@ export const archiveFilters = [
 ];
 
 export const archiveItems: ArchiveItem[] = [
+  {
+    title: "Еврейский Эрмитаж для взрослых",
+    type: "Афиша",
+    date: "17 декабря 2026",
+    source: "Рахамим",
+    excerpt:
+      "Анонс лекции Виктора Амчиславского о еврейских сюжетах, образах и предметах в коллекциях Государственного Эрмитажа.",
+    image: "/images/news/jewish-hermitage-2026/afisha-jewish-hermitage.jpg",
+    internalUrl: "/articles/evreyskiy-ermitazh-dlya-vzroslyh-2026",
+    tags: ["афиша", "Еврейский Эрмитаж", "Рахамим", "лекция"]
+  },
   {
     title: "Виктор Амчиславский — Дом культуры Льва Лурье",
     type: "Публикация",
@@ -652,6 +664,20 @@ export const galleryCategories = [
 ];
 
 export const galleryItems: GalleryItem[] = [
+  {
+    title: "Еврейский Эрмитаж для взрослых",
+    caption:
+      "Афиша лекции Виктора Амчиславского о еврейских сюжетах, образах и предметах в коллекциях Государственного Эрмитажа.",
+    alt: "Афиша лекции Еврейский Эрмитаж для взрослых с Виктором Амчиславским",
+    year: "17 декабря 2026",
+    source: "Рахамим",
+    credit: "Источник: публикация «Рахамим»; автор изображения не указан",
+    mediaUse: "Условия публикации необходимо согласовать",
+    relatedRoute: "Еврейский Эрмитаж для взрослых",
+    articleHref: "/articles/evreyskiy-ermitazh-dlya-vzroslyh-2026",
+    category: "Лекции",
+    image: "/images/news/jewish-hermitage-2026/afisha-jewish-hermitage.jpg"
+  },
   {
     title: "Лекция о Хануке",
     caption: "Виктор Амчиславский рассказывает о Хануке рядом с зажжённой ханукией.",
