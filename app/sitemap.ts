@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/jewish-pearls",
     "/archive",
     "/gallery",
+    "/press",
     "/reviews",
     "/about",
     "/contacts"

@@ -12,7 +12,8 @@ export function ArticleCard({ article }: { article: Article }) {
             src={article.coverImage}
             alt=""
             fill
-            sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw"
+            quality={78}
+            sizes="(max-width: 620px) calc(100vw - 2rem), (max-width: 1100px) calc(50vw - 2rem), 360px"
           />
         </Link>
       )}

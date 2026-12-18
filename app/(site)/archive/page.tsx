@@ -105,7 +105,8 @@ export default function ArchivePage({ searchParams }: ArchivePageProps) {
                     src={item.image}
                     alt={`${item.title}: архивное изображение для раздела Виктора Амчиславского`}
                     fill
-                    sizes="(max-width: 900px) 100vw, 33vw"
+                    quality={78}
+                    sizes="(max-width: 620px) calc(100vw - 2rem), (max-width: 1100px) calc(50vw - 2rem), 380px"
                   />
                 </div>
               )}

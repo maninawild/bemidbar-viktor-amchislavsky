@@ -96,7 +96,8 @@ export default function ServicesPage() {
                       src={route.image}
                       alt={`${route.title}: обложка авторского маршрута Виктора Амчиславского`}
                       fill
-                      sizes="(max-width: 900px) 100vw, 33vw"
+                      quality={78}
+                      sizes="(max-width: 620px) calc(100vw - 2rem), (max-width: 1100px) calc(50vw - 2rem), 380px"
                     />
                   </div>
                 )}

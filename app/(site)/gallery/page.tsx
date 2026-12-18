@@ -51,7 +51,8 @@ export default function GalleryPage({ searchParams }: GalleryPageProps) {
           <p>
             У каждой фотографии указаны подпись, источник и доступный файл.
             Перед публикацией, кадрированием или коммерческим использованием
-            согласуйте условия через раздел «Контакты».
+            согласуйте условия через раздел «Контакты». Готовые портреты и краткая
+            биография собраны в <Link href="/press">пресс-ките</Link>.
           </p>
         </aside>
         <div className="archive-toolbar" aria-label="Фильтры галереи">
@@ -74,7 +75,8 @@ export default function GalleryPage({ searchParams }: GalleryPageProps) {
                   src={item.image}
                   alt={item.alt ?? `${item.title}: ${item.caption}`}
                   fill
-                  sizes="(max-width: 900px) 100vw, 33vw"
+                  quality={78}
+                  sizes="(max-width: 620px) calc(100vw - 2rem), (max-width: 1100px) calc(50vw - 2rem), 380px"
                 />
               </div>
               <div className="gallery-card-copy">

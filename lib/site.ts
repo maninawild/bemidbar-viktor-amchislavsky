@@ -34,6 +34,7 @@ export const navItems = [
   { href: "/jewish-pearls", label: "Jewish Pearls" },
   { href: "/archive", label: "Архив" },
   { href: "/gallery", label: "Галерея" },
+  { href: "/press", label: "Для СМИ" },
   { href: "/reviews", label: "Отзывы" },
   { href: "/about", label: "О Викторе" },
   { href: "/contacts", label: "Контакты" }

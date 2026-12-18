@@ -178,7 +178,7 @@ export default function HomePage() {
             {todayItems.map((item) => (
               <article className="today-card" key={item.title}>
                 <div className="today-card-image">
-                  <Image src={item.image} alt="" fill sizes="(max-width: 900px) 100vw, 18vw" />
+                  <Image src={item.image} alt="" fill quality={78} sizes="(max-width: 620px) calc(100vw - 2rem), (max-width: 900px) 33vw, 220px" />
                 </div>
                 <span className="badge badge-with-icon"><OrnamentIcon name={todayIcon(item.label)} />{item.label}</span>
                 <h3>{item.title}</h3>
@@ -201,7 +201,7 @@ export default function HomePage() {
           <article className="archive-feature-card">
             {featuredArchive.image && (
               <div className="archive-feature-image">
-                <Image src={featuredArchive.image} alt={`${featuredArchive.title}: архивный материал`} fill sizes="(max-width: 900px) 100vw, 34vw" />
+                <Image src={featuredArchive.image} alt={`${featuredArchive.title}: архивный материал`} fill quality={78} sizes="(max-width: 900px) calc(100vw - 2rem), 420px" />
               </div>
             )}
             <OrnamentIcon name="archive" />
@@ -221,7 +221,7 @@ export default function HomePage() {
           <div className="gallery-mini-grid">
             {galleryItems.map((item) => (
               <div className="gallery-mini" key={item.title}>
-                <Image src={item.image} alt={`${item.title}: ${cleanCaption(item.caption)}`} fill sizes="(max-width: 900px) 33vw, 10vw" />
+                <Image src={item.image} alt={`${item.title}: ${cleanCaption(item.caption)}`} fill quality={70} sizes="(max-width: 620px) 31vw, (max-width: 900px) 18vw, 130px" />
               </div>
             ))}
           </div>
@@ -281,7 +281,7 @@ export default function HomePage() {
           {featuredPhoto && (
             <article className="archive-slice-card archive-slice-photo">
               <div className="archive-slice-image">
-                <Image src={featuredPhoto.image} alt={`${featuredPhoto.title}: ${cleanCaption(featuredPhoto.caption)}`} fill sizes="(max-width: 900px) 100vw, 33vw" />
+                <Image src={featuredPhoto.image} alt={`${featuredPhoto.title}: ${cleanCaption(featuredPhoto.caption)}`} fill quality={78} sizes="(max-width: 900px) calc(100vw - 2rem), 400px" />
               </div>
               <span className="badge badge-with-icon"><OrnamentIcon name="gallery" />фото</span>
               <h3>{featuredPhoto.title}</h3>

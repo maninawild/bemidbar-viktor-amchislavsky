@@ -66,3 +66,20 @@ export function getArticles(includeDrafts = false): Article[] {
 export function getArticleBySlug(slug: string) {
   return getArticles(true).find((article) => article.slug === slug);
 }
+
+export function getRelatedArticles(article: Article, limit = 3) {
+  const articleTags = new Set(article.tags.map((tag) => tag.toLocaleLowerCase("ru")));
+
+  return getArticles()
+    .filter((candidate) => candidate.slug !== article.slug)
+    .map((candidate) => ({
+      article: candidate,
+      score: candidate.tags.reduce(
+        (total, tag) => total + (articleTags.has(tag.toLocaleLowerCase("ru")) ? 1 : 0),
+        candidate.kind === article.kind ? 0.25 : 0
+      )
+    }))
+    .sort((a, b) => b.score - a.score || Number(new Date(b.article.date)) - Number(new Date(a.article.date)))
+    .slice(0, limit)
+    .map(({ article: candidate }) => candidate);
+}

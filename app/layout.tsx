@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Cormorant_Unicase, Inter } from "next/font/google";
 import "./globals.css";
 import { JsonLd } from "@/components/json-ld";
+import { SiteAnalytics } from "@/components/site-analytics";
 import { site } from "@/lib/site";
 import { ogImage, personJsonLd, seoKeywords, websiteJsonLd } from "@/lib/seo";
 
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <JsonLd data={[websiteJsonLd, personJsonLd]} />
         {children}
+        <SiteAnalytics />
       </body>
     </html>
   );

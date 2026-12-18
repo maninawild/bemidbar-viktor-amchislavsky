@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArticleCard } from "@/components/article-card";
+import { ArticleConversion } from "@/components/article-conversion";
 import { JsonLd } from "@/components/json-ld";
-import { getArticleBySlug, getArticles, markdownToHtml } from "@/lib/articles";
+import { ShareActions } from "@/components/share-actions";
+import { getArticleBySlug, getArticles, getRelatedArticles, markdownToHtml } from "@/lib/articles";
 import { site } from "@/lib/site";
 import { breadcrumbJsonLd, ogImage, seoKeywords } from "@/lib/seo";
 
@@ -66,6 +70,7 @@ export default async function ArticlePage({ params }: Props) {
 
   const content = await markdownToHtml(article.body);
   const [leadImage, ...galleryImages] = article.media;
+  const relatedArticles = getRelatedArticles(article);
 
   return (
     <article className="article-page">
@@ -87,7 +92,8 @@ export default async function ArticlePage({ params }: Props) {
             width={leadImage.width}
             height={leadImage.height}
             priority
-            sizes="(max-width: 900px) 100vw, 820px"
+            quality={82}
+            sizes="(max-width: 900px) calc(100vw - 2rem), 820px"
           />
           <figcaption>
             {leadImage.caption} <span>{leadImage.credit}</span>
@@ -109,12 +115,28 @@ export default async function ArticlePage({ params }: Props) {
                   alt={media.alt}
                   width={media.width}
                   height={media.height}
-                  sizes="(max-width: 700px) 100vw, 50vw"
+                  quality={78}
+                  sizes="(max-width: 700px) calc(100vw - 2rem), 410px"
                 />
                 <figcaption>
                   {media.caption} <span>{media.credit}</span>
                 </figcaption>
               </figure>
+            ))}
+          </div>
+        </section>
+      )}
+      <ShareActions title={article.title} />
+      <ArticleConversion />
+      {relatedArticles.length > 0 && (
+        <section className="related-articles" aria-labelledby="related-articles-title">
+          <div className="article-media-heading">
+            <h2 id="related-articles-title">По теме</h2>
+            <Link href="/articles">Все публикации</Link>
+          </div>
+          <div className="article-grid">
+            {relatedArticles.map((relatedArticle) => (
+              <ArticleCard article={relatedArticle} key={relatedArticle.slug} />
             ))}
           </div>
         </section>
