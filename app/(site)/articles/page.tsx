@@ -5,9 +5,9 @@ import { getArticles } from "@/lib/articles";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Статьи Виктора Амчиславского | Русско-еврейская история и Петербург",
+  title: "Публикации Виктора Амчиславского | Новости, история и Петербург",
   description:
-    "Статьи Виктора Амчиславского о русско-еврейской истории, еврейском Петербурге, Большой Хоральной синагоге, культурной памяти и наследии Санкт-Петербурга.",
+    "Статьи и новости Виктора Амчиславского о русско-еврейской истории, еврейском Петербурге, лекциях, культурной памяти и наследии Санкт-Петербурга.",
   path: "/articles"
 });
 
@@ -17,11 +17,11 @@ export default function ArticlesPage() {
   return (
     <>
       <section className="page-hero">
-        <p className="eyebrow">Статьи</p>
-        <h1>Тексты о городе, памяти и русско-еврейском наследии</h1>
+        <p className="eyebrow">Публикации</p>
+        <h1>Новости, тексты и заметки Виктора Амчиславского</h1>
         <p>
-          Раздел подготовлен как редактируемая библиотека: новые материалы можно
-          добавлять через админ-панель и хранить в Markdown.
+          Авторские статьи, новости лекций и короткие записи о городе,
+          памяти и русско-еврейском наследии.
         </p>
       </section>
       <section className="section">
@@ -31,7 +31,7 @@ export default function ArticlesPage() {
           ))}
         </div>
       </section>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Главная", path: "/" }, { name: "Статьи", path: "/articles" }])} />
+      <JsonLd data={breadcrumbJsonLd([{ name: "Главная", path: "/" }, { name: "Публикации", path: "/articles" }])} />
     </>
   );
 }

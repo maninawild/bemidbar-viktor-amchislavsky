@@ -12,10 +12,16 @@ export function ContactBlock() {
       <div className="contact-grid">
         <div className="contact-panel">
           <OrnamentIcon name="contact" />
+          <h3>Заявка без автоматической оплаты</h3>
           <p>
             Напишите Виктору, если хотите выбрать маршрут, пригласить на лекцию,
             уточнить тему консультации или предложить культурный проект.
           </p>
+          <ul>
+            <li>экскурсии и лекции согласуются вручную</li>
+            <li>ответ приходит после уточнения даты и темы</li>
+            <li>публичный email на сайте не размещается</li>
+          </ul>
           <div className="contact-links">
             <SocialLinks />
           </div>

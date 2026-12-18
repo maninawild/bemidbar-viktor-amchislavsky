@@ -6,8 +6,16 @@ import { ContactBlock } from "@/components/contact-block";
 import { JsonLd } from "@/components/json-ld";
 import { OrnamentIcon, type OrnamentIconName } from "@/components/ornament-icon";
 import { ReviewsSection } from "@/components/reviews-section";
-import { StatusStrip } from "@/components/status-strip";
-import { archiveItems, bio, galleryItems, services, site, statusPhrase, trustMarker } from "@/lib/site";
+import {
+  archiveItems,
+  bio,
+  galleryItems,
+  jewishPearls,
+  services,
+  site,
+  statusPhrase,
+  trustPartners
+} from "@/lib/site";
 import { getArticles } from "@/lib/articles";
 import { pageMetadata } from "@/lib/seo";
 
@@ -86,10 +94,10 @@ export default function HomePage() {
 
   return (
     <>
-      <section className="hero">
+      <section className="hero home-photo-hero">
         <div className="hero-media" aria-hidden="true">
           <Image
-            src="/images/viktor/viktor-amchislavsky-hero.webp"
+            src="/images/viktor/viktor-waterfront-hero.png"
             alt=""
             fill
             priority
@@ -97,25 +105,40 @@ export default function HomePage() {
           />
         </div>
         <div className="hero-copy">
-          <p className="eyebrow">Интеллектуальный портал</p>
-          <h1>Еврейский Петербург</h1>
-          <p className="hero-subline">История, память и люди.</p>
+          <h1>
+            История.
+            <br />
+            Память.
+            <br />
+            Люди.
+          </h1>
+          <p className="hero-subline">
+            <span>Еврейский Петербург</span>
+            <span>Портал Виктора Амчиславского</span>
+          </p>
           <p className="lead">
-            Авторские экскурсии, лекции и исследования Виктора Амчиславского о
-            еврейском Петербурге, городской памяти и скрытых слоях истории.
+            Экскурсии и лекции, исследования и архивные материалы о еврейской
+            истории и наследии Петербурга.
           </p>
           <div className="actions">
             <Link className="button button-primary" href="/tours#contact">
-              Оставить заявку
-            </Link>
-            <Link className="button button-secondary" href="/contacts">
-              О проекте
+              Смотреть экскурсии и лекции
             </Link>
           </div>
         </div>
+        <div className="hero-trust-strip" aria-label="Нам доверяют">
+          <p>Нам доверяют</p>
+          {trustPartners.map((partner) => (
+            <a href={partner.href} key={partner.href} target="_blank" rel="noreferrer">
+              <OrnamentIcon name={partner.icon} />
+              <span>{partner.title}</span>
+              {(partner.title === "Среди своих" || partner.title === "ЕСОД") && (
+                <small>{partner.title === "Среди своих" ? "sredisvoih.com" : "esod.spb.ru"}</small>
+              )}
+            </a>
+          ))}
+        </div>
       </section>
-
-      <StatusStrip />
 
       <section className="section split-section viktor-identity light-section">
         <div>
@@ -131,14 +154,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section trust-section compact-section light-section">
-        <p className="eyebrow">Доверие и контекст</p>
-        <div className="trust-grid" aria-label="Площадки и проекты">
-          <span>Дом культуры Льва Лурье</span>
-          <span>Большая Хоральная синагога</span>
-          <span>Jewish Pearls</span>
-          <span>Среди своих</span>
-        </div>
+      <section className="section jewish-pearls-section light-section">
+        <article className="jewish-pearls-card">
+          <OrnamentIcon name="pearls" />
+          <div>
+            <p className="eyebrow">{jewishPearls.status}</p>
+            <h2>{jewishPearls.title}</h2>
+            <p>{jewishPearls.description}</p>
+          </div>
+          <Link className="button button-secondary" href="/jewish-pearls">
+            О проекте
+          </Link>
+        </article>
       </section>
 
       <section className="section home-digest light-section">

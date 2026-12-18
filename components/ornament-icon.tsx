@@ -56,8 +56,10 @@ const paths: Record<OrnamentIconName, React.ReactNode> = {
   ),
   heritage: (
     <>
-      <path d="M12 4.5 18.5 8v7L12 19.5 5.5 15V8z" />
-      <path d="M12 4.5V12M18.5 8 12 12 5.5 8M12 19.5V12" />
+      <path d="M6.5 5h11v14h-11z" />
+      <path d="M9 8h6M9 11h6M9 14h4" />
+      <path d="m12 4 2 3.5h-4z" />
+      <path d="m12 11 2-3.5h-4z" />
     </>
   ),
   lurie: (
@@ -69,17 +71,17 @@ const paths: Record<OrnamentIconName, React.ReactNode> = {
   ),
   pearls: (
     <>
-      <path d="M12 3.8v16.4M3.8 12h16.4" />
-      <path d="m6.2 6.2 11.6 11.6M17.8 6.2 6.2 17.8" />
-      <circle cx="12" cy="12" r="2.5" />
+      <path d="m12 4 5 8.6H7z" />
+      <path d="m12 20-5-8.6h10z" />
     </>
   ),
   synagogue: (
     <>
-      <path d="M5.5 19V9.5L12 4l6.5 5.5V19" />
+      <path d="M5.5 19V10.5c0-3.4 2.7-6 6.5-6s6.5 2.6 6.5 6V19" />
       <path d="M8 19v-6.5h8V19M10 19v-4h4v4" />
-      <path d="M12 4v4M9.5 9h5" />
-      <path d="M6.8 8.4V6.8M17.2 8.4V6.8" />
+      <path d="M12 3.5v3.2" />
+      <path d="m12 7.8 2 3.4h-4z" />
+      <path d="m12 14.2-2-3.4h4z" />
     </>
   ),
   tour: (

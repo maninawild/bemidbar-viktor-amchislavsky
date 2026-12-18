@@ -5,16 +5,16 @@ import { OrnamentIcon } from "@/components/ornament-icon";
 export function ReviewCard({ review }: { review: Review }) {
   return (
     <article className="review-card">
-      <div className="review-card-top">
-        <span className="badge badge-with-icon"><OrnamentIcon name="lurie" />отзыв</span>
-        <span>{review.date}</span>
-      </div>
-      <h3>{review.excursionTitle}</h3>
+      <OrnamentIcon name="lurie" />
       <blockquote>{review.excerpt}</blockquote>
       <div className="review-meta">
-        <span>{review.reviewerName}</span>
-        <Link href={review.sourceUrl} target="_blank" rel="noreferrer">
-          {review.source}
+        <div>
+          <strong>{review.reviewerName}</strong>
+          <span>{review.date}</span>
+          <small>{review.excursionTitle}</small>
+        </div>
+        <Link className="review-source-link" href={review.sourceUrl} target="_blank" rel="noreferrer">
+          Полный отзыв
         </Link>
       </div>
     </article>

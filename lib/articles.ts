@@ -10,11 +10,22 @@ export type Article = {
   title: string;
   slug: string;
   date: string;
+  kind: "Статья" | "Новость";
   excerpt: string;
   coverImage?: string;
+  media: ArticleMedia[];
   tags: string[];
   published: boolean;
   body: string;
+};
+
+export type ArticleMedia = {
+  src: string;
+  alt: string;
+  caption: string;
+  credit: string;
+  width: number;
+  height: number;
 };
 
 export async function markdownToHtml(markdown: string) {
@@ -39,8 +50,10 @@ export function getArticles(includeDrafts = false): Article[] {
         title: data.title,
         slug: data.slug ?? fileName.replace(/\.md$/, ""),
         date: data.date,
+        kind: data.kind === "Новость" ? "Новость" : "Статья",
         excerpt: data.excerpt,
         coverImage: data.coverImage,
+        media: data.media ?? [],
         tags: data.tags ?? [],
         published: data.published ?? false,
         body: content

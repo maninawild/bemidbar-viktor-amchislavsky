@@ -23,10 +23,6 @@ function isActive(category: string | undefined, value: string) {
   return value === "Все" ? !category || category === "Все" : category === value;
 }
 
-function cleanCaption(caption: string) {
-  return caption;
-}
-
 export default function GalleryPage({ searchParams }: GalleryPageProps) {
   const selectedCategory = searchParams?.category ?? "Все";
   const visibleItems =
@@ -41,12 +37,23 @@ export default function GalleryPage({ searchParams }: GalleryPageProps) {
         <h1>Галерея</h1>
         <p>
           Кураторская подборка изображений, связанных с экскурсиями, лекциями,
-          архивными публикациями и работой Виктора Амчиславского. Все изображения
-          хранятся локально в проекте.
+          архивными публикациями и работой Виктора Амчиславского. Фотографии
+          сохранены на сайте вместе с описаниями и редакционными данными.
         </p>
       </section>
 
       <section className="section gallery-section">
+        <aside className="media-note" aria-labelledby="media-note-title">
+          <div>
+            <p className="eyebrow">Для СМИ и организаторов</p>
+            <h2 id="media-note-title">Фотографии для материалов о Викторе</h2>
+          </div>
+          <p>
+            У каждой фотографии указаны подпись, источник и доступный файл.
+            Перед публикацией, кадрированием или коммерческим использованием
+            согласуйте условия через раздел «Контакты».
+          </p>
+        </aside>
         <div className="archive-toolbar" aria-label="Фильтры галереи">
           {galleryCategories.map((category) => (
             <Link
@@ -65,7 +72,7 @@ export default function GalleryPage({ searchParams }: GalleryPageProps) {
               <div className="gallery-card-image">
                 <Image
                   src={item.image}
-                  alt={`${item.title}: ${cleanCaption(item.caption)}`}
+                  alt={item.alt ?? `${item.title}: ${item.caption}`}
                   fill
                   sizes="(max-width: 900px) 100vw, 33vw"
                 />
@@ -76,10 +83,16 @@ export default function GalleryPage({ searchParams }: GalleryPageProps) {
                   <span>{item.year}</span>
                 </div>
                 <h2>{item.title}</h2>
-                <p>{cleanCaption(item.caption).split(/(?<=[.!?])\s+/)[0]}</p>
+                <p>{item.caption}</p>
                 <div className="archive-card-bottom">
-                  <span>{item.source}</span>
-                  {item.relatedRoute && <span>{item.relatedRoute}</span>}
+                  <span>{item.credit ?? item.source}</span>
+                  <span>{item.mediaUse ?? item.relatedRoute}</span>
+                </div>
+                <div className="gallery-card-actions">
+                  {item.articleHref && <Link href={item.articleHref}>О публикации</Link>}
+                  <a href={item.image} download>
+                    Скачать файл
+                  </a>
                 </div>
               </div>
             </article>

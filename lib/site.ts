@@ -10,6 +10,7 @@ export const site = {
     "https://www.facebook.com/victor.amchislavsky?rdid=bTyizFAniWpVW03Y&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1EEYF5zRpG%2F#",
   instagram: "https://www.instagram.com/am_skiy/",
   vk: "https://vk.com/id421989",
+  telegram: "",
   locale: "ru_RU"
 };
 
@@ -28,14 +29,55 @@ export const statusItems = [
 export const navItems = [
   { href: "/", label: "Главная" },
   { href: "/tours", label: "Экскурсии и лекции" },
-  { href: "/articles", label: "Статьи" },
+  { href: "/articles", label: "Публикации" },
   { href: "/library", label: "Библиотека" },
+  { href: "/jewish-pearls", label: "Jewish Pearls" },
   { href: "/archive", label: "Архив" },
   { href: "/gallery", label: "Галерея" },
   { href: "/reviews", label: "Отзывы" },
   { href: "/about", label: "О Викторе" },
   { href: "/contacts", label: "Контакты" }
 ];
+
+export const trustPartners = [
+  {
+    title: "Дом культуры Льва Лурье",
+    href: "https://dklurie.ru/",
+    icon: "lurie",
+    note: "Петербургские экскурсии и культурные программы"
+  },
+  {
+    title: "Большая Хоральная синагога",
+    href: "https://sinagoga.jeps.ru/",
+    icon: "synagogue",
+    note: "Община, библиотека и история еврейского Петербурга"
+  },
+  {
+    title: "Среди своих",
+    href: "https://sredisvoih.com/",
+    icon: "heritage",
+    note: "Лекции и образовательные курсы"
+  },
+  {
+    title: "НКО ЕВА, Петербург",
+    href: "https://eva.spb.ru/",
+    icon: "archive",
+    note: "Публичные лекции и культурная память"
+  },
+  {
+    title: "ЕСОД",
+    href: "https://esod.spb.ru/",
+    icon: "pearls",
+    note: "Еврейский культурный центр"
+  }
+] as const;
+
+export const jewishPearls = {
+  title: "Jewish Pearls",
+  status: "в разработке",
+  description:
+    "Jewish Pearls — отдельный проект Виктора Амчиславского о людях, местах и сюжетах еврейской памяти Петербурга. Раздел находится в разработке."
+};
 
 export const services = [
   {
@@ -588,9 +630,13 @@ export type GalleryCategory =
 export type GalleryItem = {
   title: string;
   caption: string;
+  alt?: string;
   year: string;
   source: string;
+  credit?: string;
+  mediaUse?: string;
   relatedRoute?: string;
+  articleHref?: string;
   category: GalleryCategory;
   image: string;
 };
@@ -605,6 +651,123 @@ export const galleryCategories = [
 ];
 
 export const galleryItems: GalleryItem[] = [
+  {
+    title: "Лекция о Хануке",
+    caption: "Виктор Амчиславский рассказывает о Хануке рядом с зажжённой ханукией.",
+    alt: "Виктор Амчиславский с микрофоном рядом с зажжённой ханукией",
+    year: "2026",
+    source: "Личный архив Виктора Амчиславского",
+    credit: "Фото из публикации Виктора Амчиславского; фотограф не указан",
+    mediaUse: "Условия публикации необходимо согласовать",
+    relatedRoute: "Чудеса и свет Хануки",
+    articleHref: "/articles/chudesa-i-svet-hanuki-2026",
+    category: "Лекции",
+    image: "/images/news/hanukkah-2026/hanukkah-01.jpg"
+  },
+  {
+    title: "Зажигание ханукальных свечей",
+    caption: "Виктор Амчиславский зажигает ханукальные свечи вместе с участником встречи.",
+    alt: "Двое мужчин зажигают ханукальные свечи у экрана",
+    year: "2026",
+    source: "Личный архив Виктора Амчиславского",
+    credit: "Кадр из публикации Николая Бояринцева; автор фотографии не указан",
+    mediaUse: "Условия публикации необходимо согласовать",
+    relatedRoute: "Чудеса и свет Хануки",
+    articleHref: "/articles/chudesa-i-svet-hanuki-2026",
+    category: "Лекции",
+    image: "/images/news/hanukkah-2026/hanukkah-02.jpg"
+  },
+  {
+    title: "Ханука в Доме Мурузи",
+    caption: "Зажигание ханукальных свечей в квартире Мережковских в Доме Мурузи.",
+    alt: "Виктор Амчиславский зажигает ханукальные свечи у окна",
+    year: "2026",
+    source: "Личный архив Виктора Амчиславского",
+    credit: "Фото из публикации Виктора Амчиславского; фотограф не указан",
+    mediaUse: "Условия публикации необходимо согласовать",
+    relatedRoute: "Чудеса и свет Хануки",
+    articleHref: "/articles/chudesa-i-svet-hanuki-2026",
+    category: "Лекции",
+    image: "/images/news/hanukkah-2026/hanukkah-03.jpg"
+  },
+  {
+    title: "Ханука в синагоге",
+    caption: "Виктор Амчиславский рядом с ханукией в интерьере синагоги.",
+    alt: "Виктор Амчиславский стоит рядом с большой ханукией в синагоге",
+    year: "2026",
+    source: "Личный архив Виктора Амчиславского",
+    credit: "Фото из публикации Виктора Амчиславского; фотограф не указан",
+    mediaUse: "Условия публикации необходимо согласовать",
+    relatedRoute: "Чудеса и свет Хануки",
+    articleHref: "/articles/chudesa-i-svet-hanuki-2026",
+    category: "Большая Хоральная синагога",
+    image: "/images/news/hanukkah-2026/hanukkah-04.jpg"
+  },
+  {
+    title: "Ханука в Сестрорецке",
+    caption: "Зажигание ханукальных свечей во время съёмки в Сестрорецке для телеканала РЕН ТВ.",
+    alt: "Виктор Амчиславский зажигает свечи у небольшой ханукии во время съёмки",
+    year: "2026",
+    source: "Личный архив Виктора Амчиславского",
+    credit: "Фото из публикации Виктора Амчиславского; фотограф не указан",
+    mediaUse: "Условия публикации необходимо согласовать",
+    relatedRoute: "Чудеса и свет Хануки",
+    articleHref: "/articles/chudesa-i-svet-hanuki-2026",
+    category: "Лекции",
+    image: "/images/news/hanukkah-2026/hanukkah-05.jpg"
+  },
+  {
+    title: "Рассказ о Хануке",
+    caption: "Лекция Виктора Амчиславского об истории и смыслах Хануки.",
+    alt: "Виктор Амчиславский выступает у экрана с надписью Ханука",
+    year: "2026",
+    source: "Личный архив Виктора Амчиславского",
+    credit: "Фото из публикации Виктора Амчиславского; фотограф не указан",
+    mediaUse: "Условия публикации необходимо согласовать",
+    relatedRoute: "Чудеса и свет Хануки",
+    articleHref: "/articles/chudesa-i-svet-hanuki-2026",
+    category: "Лекции",
+    image: "/images/news/hanukkah-2026/hanukkah-06.jpg"
+  },
+  {
+    title: "После лекции в «Буквоеде»",
+    caption: "Виктор Амчиславский после встречи о Сергее Дягилеве и его еврейских сподвижниках в магазине «Буквоед» на Невском проспекте.",
+    alt: "Виктор Амчиславский сидит на зелёном диване в магазине Буквоед",
+    year: "2026",
+    source: "Личный архив Виктора Амчиславского",
+    credit: "Фото из публикации Виктора Амчиславского; фотограф не указан",
+    mediaUse: "Условия публикации необходимо согласовать",
+    relatedRoute: "Русские евреи в театре Сергея Дягилева",
+    articleHref: "/articles/vstrecha-v-bukvoede-dyagilev-2026",
+    category: "Лекции",
+    image: "/images/news/bukvoed-dyagilev-2026/bukvoed-01.jpg"
+  },
+  {
+    title: "Виктор Амчиславский в «Буквоеде»",
+    caption: "Выступление о русских евреях в театре Сергея Дягилева: от Льва Бакста до Сони Делоне.",
+    alt: "Виктор Амчиславский выступает с микрофоном в магазине Буквоед",
+    year: "2026",
+    source: "Личный архив Виктора Амчиславского",
+    credit: "Фото из публикации Виктора Амчиславского; фотограф не указан",
+    mediaUse: "Условия публикации необходимо согласовать",
+    relatedRoute: "Русские евреи в театре Сергея Дягилева",
+    articleHref: "/articles/vstrecha-v-bukvoede-dyagilev-2026",
+    category: "Лекции",
+    image: "/images/news/bukvoed-dyagilev-2026/bukvoed-02.jpg"
+  },
+  {
+    title: "Лекция о Дягилеве: вид из зала",
+    caption: "Встреча Виктора Амчиславского с читателями в «Буквоеде» на Невском проспекте.",
+    alt: "Виктор Амчиславский выступает перед аудиторией в магазине Буквоед",
+    year: "2026",
+    source: "Личный архив Виктора Амчиславского",
+    credit: "Фото из публикации Виктора Амчиславского; фотограф не указан",
+    mediaUse: "Условия публикации необходимо согласовать",
+    relatedRoute: "Русские евреи в театре Сергея Дягилева",
+    articleHref: "/articles/vstrecha-v-bukvoede-dyagilev-2026",
+    category: "Лекции",
+    image: "/images/news/bukvoed-dyagilev-2026/bukvoed-03.jpg"
+  },
   {
     title: "Виктор Амчиславский",
     caption: "Портрет для главной страницы и раздела «О Викторе».",
